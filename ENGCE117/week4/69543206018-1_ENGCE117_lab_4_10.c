@@ -12,7 +12,7 @@ typedef struct {
     int total;
 } Summary;
 
-// read one set of "name score" lines into groups; returns how many records and points it held
+// อ่านข้อมูลหนึ่งชุด (ชื่อ คะแนน) แล้วรวมเป็นกลุ่มตามชื่อ คืนจำนวนรายการกับคะแนนรวมของชุดนั้น
 Summary ReadSet(Entry *groups, int *unique) {
     Summary s = {0, 0};
     int n, i, k;
@@ -27,7 +27,7 @@ Summary ReadSet(Entry *groups, int *unique) {
                 found = k;
             }
         }
-        if (found == -1) {                     // new name -> new group
+        if (found == -1) {                     // ชื่อใหม่ สร้างกลุ่มใหม่
             found = *unique;
             strcpy(groups[found].name, name);
             groups[found].count = 0;
@@ -43,7 +43,7 @@ Summary ReadSet(Entry *groups, int *unique) {
     return s;
 }
 
-// 1 if a must come before b: bigger total first, then smaller name by strcmp
+// คืน 1 ถ้า a ต้องมาก่อน b คือคะแนนรวมมากกว่ามาก่อน ถ้าเท่ากันดูชื่อที่น้อยกว่าตาม strcmp
 int Before(const Entry *a, const Entry *b) {
     if (a->total != b->total) {
         return a->total > b->total;

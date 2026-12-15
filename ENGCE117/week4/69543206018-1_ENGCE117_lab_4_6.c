@@ -8,7 +8,7 @@ typedef struct {
 
 Summary Analyze(const char *text) {
     Summary s = {0, 0, 0};
-    int current = 0;                 // length of the word we are inside (0 = not in a word)
+    int current = 0;                 // ความยาวคำที่กำลังอ่านอยู่ (0 = ยังไม่อยู่ในคำ)
     int i;
     for (i = 0; text[i] != '\0'; i++) {
         s.characters++;
@@ -16,7 +16,7 @@ Summary Analyze(const char *text) {
             current = 0;
         } else {
             if (current == 0) {
-                s.words++;           // first letter of a new word
+                s.words++;           // ตัวอักษรแรกของคำใหม่ นับคำเพิ่ม
             }
             current++;
             if (current > s.longest) {

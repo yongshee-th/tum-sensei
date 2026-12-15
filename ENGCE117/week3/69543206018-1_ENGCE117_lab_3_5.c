@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// swap left and right cells until the two indexes meet
+// สลับช่องซ้ายกับช่องขวา แล้วขยับเข้าหากันจนมาเจอกัน
 void reverseArray(int *a, int n) {
     int left = 0;
     int right = n - 1;

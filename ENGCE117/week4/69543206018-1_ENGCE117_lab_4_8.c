@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// read one line (spaces kept) until LF or EOF, skipping CR
+// อ่านหนึ่งบรรทัดโดยเก็บช่องว่างไว้ จนถึง LF หรือ EOF และข้าม CR
 void ReadLine(char *buf, int cap) {
     int len = 0;
     char ch;
@@ -17,7 +17,7 @@ void ReadLine(char *buf, int cap) {
     buf[len] = '\0';
 }
 
-// copy src into new heap memory; 1 = ok, 0 = failed (and *out = NULL)
+// คัดลอก src ไปพื้นที่ใหม่บน heap คืน 1 = สำเร็จ, 0 = ล้มเหลว (และ *out = NULL)
 int CopyText(const char *src, char **out) {
     *out = malloc(strlen(src) + 1);
     if (*out == NULL) {
@@ -27,7 +27,7 @@ int CopyText(const char *src, char **out) {
     return 1;
 }
 
-// "a | b" in new heap memory: 3 separator chars + '\0' = +4
+// ต่อเป็น "a | b" บน heap: ตัวคั่น 3 ตัว + '\0' 1 ตัว จึงบวก 4
 char *JoinText(const char *a, const char *b) {
     char *joined = malloc(strlen(a) + strlen(b) + 4);
     if (joined == NULL) {

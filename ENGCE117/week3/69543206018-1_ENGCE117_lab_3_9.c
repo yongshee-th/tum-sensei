@@ -5,7 +5,7 @@ int twice(int x) { return x * 2; }
 int square(int x) { return x * x; }
 int absolute(int x) { return x < 0 ? -x : x; }
 
-// build a new heap array; src is never modified
+// สร้างอาร์เรย์ใหม่บน heap ไม่แก้ src
 int *transform(const int *src, int n, int (*fn)(int)) {
     int *dst = malloc(n * sizeof *dst);
     int i;
@@ -46,7 +46,7 @@ int main(void) {
         transformedSum += dst[i];
     }
     printf("Transpose:\n");
-    for (c = 0; c < cols; c++) {          // old columns become printed rows
+    for (c = 0; c < cols; c++) {          // คอลัมน์เดิมกลายเป็นแถวที่พิมพ์ (transpose)
         for (r = 0; r < rows; r++) {
             if (r > 0) {
                 printf(" ");

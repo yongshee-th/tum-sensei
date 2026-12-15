@@ -3,14 +3,14 @@
 
 typedef struct { char name[21]; int age; } Student;
 
-// copy the oldest student into *out; return 0 (and read nothing) when count is 0
+// คัดลอกคนอายุมากสุดไปที่ *out ถ้า count เป็น 0 คืน 0 โดยไม่อ่าน team
 int TryOldest(const Student *team, int count, Student *out) {
     int best = 0, i;
     if (count == 0) {
         return 0;
     }
     for (i = 1; i < count; i++) {
-        if (team[i].age > team[best].age) {   // ">" keeps the earlier one on ties
+        if (team[i].age > team[best].age) {   // ใช้ ">" เพื่อให้ถ้าอายุเท่ากันจะได้คนที่มาก่อน
             best = i;
         }
     }

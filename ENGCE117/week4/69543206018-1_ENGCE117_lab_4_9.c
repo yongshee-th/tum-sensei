@@ -7,7 +7,7 @@ typedef struct {
     int score;
 } Student;
 
-// returns the address of the matching student, or NULL
+// คืนที่อยู่ของนักเรียนที่ id ตรงกัน ถ้าไม่เจอคืน NULL
 Student *FindById(Student *team, int n, int id) {
     int i;
     for (i = 0; i < n; i++) {
@@ -18,7 +18,7 @@ Student *FindById(Student *team, int n, int id) {
     return NULL;
 }
 
-// 1 if a must come before b: higher score first, then younger age
+// คืน 1 ถ้า a ต้องมาก่อน b คือคะแนนสูงกว่ามาก่อน ถ้าเท่ากันอายุน้อยกว่ามาก่อน
 int Before(const Student *a, const Student *b) {
     if (a->score != b->score) {
         return a->score > b->score;
@@ -45,7 +45,7 @@ int main(void) {
             printf("UPDATED %d\n", id);
         }
     }
-    // insertion sort, moves whole structs; stable because ties never move
+    // insertion sort ย้ายทั้ง struct เพื่อไม่ให้ชื่อกับคะแนนหลุดคู่ และถ้าเสมอจะไม่ย้าย ลำดับเดิมจึงคงอยู่
     for (i = 1; i < n; i++) {
         Student key = team[i];
         j = i - 1;

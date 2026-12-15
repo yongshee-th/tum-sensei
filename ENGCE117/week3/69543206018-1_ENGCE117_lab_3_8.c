@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// keep values >= threshold in original order; result is allocated here and handed out via *out
+// เก็บค่าที่ >= threshold ตามลำดับเดิม ฟังก์ชันนี้จองพื้นที่เองแล้วส่งออกทาง *out
 int selectValues(const int *src, int n, int threshold, int **out) {
     int count = 0, i, index = 0;
     *out = NULL;

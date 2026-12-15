@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 
-// capacity counts the '\0' slot too: need strlen(src) + 1 <= capacity
+// capacity นับช่อง '\0' ด้วย จึงต้องมี strlen(src) + 1 <= capacity
 int TryCopy(char *dst, int capacity, const char *src) {
     if ((int)strlen(src) >= capacity) {
-        return 0;                    // too small: leave dst untouched
+        return 0;                    // พื้นที่ไม่พอ ไม่แตะ dst
     }
     strcpy(dst, src);
     return 1;

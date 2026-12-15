@@ -1,6 +1,6 @@
 #include <stdio.h>
 void ReplaceFirst(char *text, char ch) {
-    text[0] = ch;                    // writes into the caller's array
+    text[0] = ch;                    // เขียนลงอาร์เรย์ของ main โดยตรง
 }
 int main(void) {
     char text[21], ch;

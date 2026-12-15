@@ -5,7 +5,7 @@ Student MakeStudent(const char *name, int age) {
     Student s;
     strcpy(s.name, name);
     s.age = age;
-    return s;                        // returns a copy of the whole struct
+    return s;                        // คืนสำเนาของ struct ทั้งก้อน
 }
 int main(void) {
     char name[21];
